@@ -1,0 +1,56 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <title>Админ — Логи действий</title>
+    <link rel="stylesheet" href="../css/admin/admin_logs.css">
+</head>
+<body>
+
+<script>
+if (localStorage.getItem("admin") !== "1") {
+    // записываем, куда хотел зайти пользователь
+    localStorage.setItem("redirect_after_login", window.location.pathname);
+    // и отправляем на логин
+    window.location.href = "../login.html";
+}
+</script>
+
+<script>
+if (localStorage.getItem("admin") !== "1") {
+    window.location.href = "../login.html";
+}
+</script>
+
+<h1>Журнал действий пользователей</h1>
+
+<table id="logs-table">
+    <thead>
+        <tr>
+            <th>Дата</th>
+            <th>Время</th>
+            <th>Действие</th>
+        </tr>
+    </thead>
+    <tbody></tbody>
+</table>
+
+<button id="clear-logs">Очистить журнал</button>
+<button id="download-txt">Скачать TXT</button>
+<button id="download-json">Скачать JSON</button>
+
+<button onclick="logout()" style="margin-top:20px;">Выйти</button>
+
+<script>
+function logout() {
+  localStorage.removeItem("admin");
+  window.location.href = "../login.html";
+}
+</script>
+
+<script src="../js/logger.js"></script>
+<script src="../js/admin/admin_logs.js"></script>
+</body>
+</html>
+
+

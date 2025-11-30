@@ -1,0 +1,52 @@
+/* Импорт общих стилей */
+@import url('common.css');
+
+/* Специфичные стили для страницы входа */
+body {
+  background: var(--background);
+}
+
+.login-container {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  min-height: 100vh;
+  padding: 20px;
+}
+
+.login-box {
+  width: 100%;
+  max-width: 400px;
+  padding: 40px;
+  background: var(--white);
+  border-radius: 10px;
+  box-shadow: var(--shadow-lg);
+  border: 1px solid var(--border-color);
+}
+
+.login-box h2 {
+  text-align: center;
+  margin-bottom: 30px;
+  color: var(--primary-color);
+  font-size: 28px;
+}
+
+.login-box input {
+  margin-bottom: 20px;
+  padding: 12px;
+  font-size: 16px;
+}
+
+.login-box button {
+  width: 100%;
+  padding: 12px;
+  font-size: 16px;
+  margin-top: 10px;
+}
+
+.login-box #error {
+  margin-top: 15px;
+  text-align: center;
+  min-height: 20px;
+}
+

@@ -1,0 +1,23 @@
+/* Импорт общих стилей */
+@import url('../common.css');
+
+/* Специфичные стили для страницы логов */
+body {
+    padding: 30px;
+}
+
+button {
+    margin-top: 20px;
+    margin-right: 10px;
+}
+
+/* Стили для кнопки выхода */
+button[onclick="logout()"] {
+    background: var(--error-color);
+}
+
+button[onclick="logout()"]:hover {
+    background: #b91c1c;
+}
+
+

@@ -1,0 +1,49 @@
+/* Импорт общих стилей */
+@import url('../common.css');
+
+/* Специфичные стили для админ-панели товаров */
+body {
+  padding: 30px;
+}
+
+#add-btn {
+  margin-bottom: 20px;
+}
+
+#admin-table th, #admin-table td {
+  text-align: center;
+}
+
+.modal-content {
+  width: 400px;
+  max-width: 90%;
+}
+
+.modal-content label {
+  display: block;
+  margin-bottom: 8px;
+  font-weight: 500;
+  color: var(--text-dark);
+}
+
+.modal-content input[type="checkbox"] {
+  width: auto;
+  margin-right: 8px;
+}
+
+.modal-content input[type="text"],
+.modal-content input[type="number"] {
+  margin-bottom: 15px;
+}
+
+/* Стили для кнопки выхода */
+button[onclick="logout()"] {
+  margin-top: 20px;
+  background: var(--error-color);
+}
+
+button[onclick="logout()"]:hover {
+  background: #b91c1c;
+}
+
+

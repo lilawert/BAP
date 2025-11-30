@@ -1,0 +1,66 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Вход в админ панель</title>
+  <link rel="stylesheet" href="css/login.css">
+</head>
+<body>
+
+<div class="login-container">
+  <div class="login-box">
+    <h2>Вход в админ-панель</h2>
+    <input type="password" id="password" placeholder="Введите пароль" autocomplete="current-password">
+    <button onclick="login()">Войти</button>
+    <p id="error" class="error"></p>
+  </div>
+</div>
+
+<script>
+const ADMIN_PASS = "123"; //
+
+function login() {
+  const pass = document.getElementById("password").value;
+  const errorEl = document.getElementById("error");
+
+  // Очищаем предыдущую ошибку
+  errorEl.textContent = "";
+  errorEl.style.display = "none";
+
+  if (pass === ADMIN_PASS) {
+    localStorage.setItem("admin", "1");
+
+    // читаем сохранённый путь
+    const redirect = localStorage.getItem("redirect_after_login");
+
+    if (redirect) {
+      localStorage.removeItem("redirect_after_login"); // очистить
+      window.location.href = redirect;                  // отправить куда хотел
+    } else {
+      window.location.href = "admin/admin.html";              // fallback
+    }
+
+  } else {
+    errorEl.textContent = "Неверный пароль!";
+    errorEl.style.display = "block";
+  }
+}
+
+// Обработка нажатия Enter
+document.addEventListener("DOMContentLoaded", function() {
+  const passwordInput = document.getElementById("password");
+  passwordInput.addEventListener("keypress", function(e) {
+    if (e.key === "Enter") {
+      login();
+    }
+  });
+  // Фокус на поле ввода при загрузке
+  passwordInput.focus();
+});
+
+</script>
+
+</body>
+</html>
+

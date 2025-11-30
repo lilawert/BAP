@@ -1,0 +1,30 @@
+/* Импорт общих стилей */
+@import url('../common.css');
+
+/* Специфичные стили для страницы заказов */
+body {
+  padding: 30px;
+}
+
+#orders-table th, #orders-table td {
+  text-align: left;
+  vertical-align: top;
+}
+
+button {
+  padding: 5px 10px;
+  margin-bottom: 5px;
+}
+
+/* Стили для кнопки выхода */
+button[onclick="logout()"] {
+  margin-top: 20px;
+  background: var(--error-color);
+  padding: 10px 20px;
+}
+
+button[onclick="logout()"]:hover {
+  background: #b91c1c;
+}
+
+
